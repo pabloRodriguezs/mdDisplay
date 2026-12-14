@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mdDisplay</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <nav id="tabbar">
+      <div id="tabs" role="tablist"></div>
+      <button id="new-tab" title="Nueva pestaña (Ctrl+N)" aria-label="Nueva pestaña">+</button>
+    </nav>
+    <main id="workspace" data-mode="split">
+      <section id="editor-pane" class="pane"></section>
+      <div id="divider" role="separator" aria-orientation="vertical" title="Arrastra para redimensionar · doble clic para centrar"></div>
+      <section id="preview-pane" class="pane">
+        <article id="preview" class="markdown-body"></article>
+      </section>
+    </main>
+    <footer id="statusbar">
+      <span id="file-path"></span>
+      <span class="spacer"></span>
+      <span id="stats"></span>
+      <div class="segmented" role="group" aria-label="Vista">
+        <button data-mode="editor" title="Solo editor (Ctrl+1)">Editor</button>
+        <button data-mode="split" title="Dividido (Ctrl+2)">Dividido</button>
+        <button data-mode="preview" title="Solo vista previa (Ctrl+3)">Vista</button>
+      </div>
+      <button id="theme-toggle" title="Cambiar tema (Ctrl+Shift+L)">◐</button>
+    </footer>
+  </body>
+</html>
